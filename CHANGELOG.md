@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.2.1
+
+- Raises the minimum Obsidian version to 1.7.2, which is the version required by `Workspace.revealLeaf`.
+- Uses cross-window `instanceOf` checks in popout windows.
+- Adds declarative settings definitions so the settings appear in Obsidian settings search on 1.13.0 and later. The previous settings tab remains for earlier versions.
+- Stops reading the deprecated `activeLeaf` field. The folder browser still highlights the active file in its own window.
+- Removes `!important` from the neutral active-tab styles and keeps those rules more specific than ordinary theme and snippet selectors.
+- Adds the official Obsidian ESLint plugin to local lint and CI.
+
 ## 0.2.0
 
 - Adds a folder browser on the left side of the popout window.

@@ -1,40 +1,49 @@
-import js from "@eslint/js";
-import globals from "globals";
-import tseslint from "typescript-eslint";
+import { defineConfig, globalIgnores } from "eslint/config";
+import obsidianmd from "eslint-plugin-obsidianmd";
 
-export default tseslint.config(
+export default defineConfig([
+  globalIgnores([
+    "**/dist/**",
+    "**/coverage/**",
+    "**/node_modules/**",
+    "main.js",
+    "esbuild.config.mjs",
+    "version-bump.mjs",
+    "prettier.config.js",
+    "scripts/**",
+    "origin.ci.ts",
+  ]),
+  ...obsidianmd.configs.recommended,
   {
-    ignores: [
-      "**/dist/**",
-      "**/coverage/**",
-      "**/node_modules/**",
-      "main.js",
-      "esbuild.config.mjs",
-      "version-bump.mjs",
-      "origin.ci.ts",
-    ],
-  },
-  js.configs.recommended,
-  ...tseslint.configs.recommended,
-  {
-    files: ["**/*.{ts,tsx}"],
     languageOptions: {
-      ecmaVersion: 2022,
-      sourceType: "module",
-      globals: {
-        ...globals.browser,
-        ...globals.node,
+      parserOptions: {
+        projectService: {
+          allowDefaultProject: ["eslint.config.*"],
+        },
       },
     },
+  },
+  {
+    files: ["**/*.ts"],
     rules: {
-      "@typescript-eslint/consistent-type-imports": [
-        "error",
-        { prefer: "type-imports", fixStyle: "inline-type-imports" },
+      // instanceOf stays required until minAppVersion is 1.16.0.
+      "@typescript-eslint/no-deprecated": [
+        "warn",
+        {
+          allow: [
+            {
+              from: "package",
+              package: "obsidian",
+              name: "instanceOf",
+            },
+          ],
+        },
       ],
-      "@typescript-eslint/no-unused-vars": [
-        "error",
-        { argsIgnorePattern: "^_", varsIgnorePattern: "^_" },
-      ],
+    },
+  },
+  {
+    files: ["**/*.{ts,tsx,js,mjs,cjs}"],
+    rules: {
       "no-restricted-syntax": [
         "error",
         {
@@ -48,12 +57,4 @@ export default tseslint.config(
       ],
     },
   },
-  {
-    files: ["**/*.{js,mjs,cjs}"],
-    languageOptions: {
-      ecmaVersion: 2022,
-      sourceType: "module",
-      globals: globals.node,
-    },
-  },
-);
+]);

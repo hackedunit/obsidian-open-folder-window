@@ -73,17 +73,18 @@
 
 /* Highlight off: keep the active file tab neutral in our popouts only.
    Variables are reset on the file tab group so light and dark follow the theme.
-   The selectors stay more specific than common theme rules on the active tab. */
+   These selectors outrank ordinary theme and snippet rules on the active tab.
+   A theme or snippet that paints the active tab with !important still wins. */
 body.open-folder-window-plain-tabs
   .workspace-split.mod-root
   .workspace-tabs.open-folder-window-file-tabs {
-  --tab-background-active: var(--background-primary) !important;
-  --tab-text-color-active: var(--text-normal) !important;
-  --tab-text-color-focused-active: var(--text-normal) !important;
-  --tab-text-color-focused-active-current: var(--text-normal) !important;
-  --tab-inner-background-active: transparent !important;
-  --tab-outline-color: transparent !important;
-  --tab-outline-width: 0px !important;
+  --tab-background-active: var(--background-primary);
+  --tab-text-color-active: var(--text-normal);
+  --tab-text-color-focused-active: var(--text-normal);
+  --tab-text-color-focused-active-current: var(--text-normal);
+  --tab-inner-background-active: transparent;
+  --tab-outline-color: transparent;
+  --tab-outline-width: 0px;
 }
 
 body.open-folder-window-plain-tabs
@@ -96,9 +97,9 @@ body.open-folder-window-plain-tabs
   .workspace-tabs.open-folder-window-file-tabs.mod-active
   .workspace-tab-header-container
   .workspace-tab-header.is-active {
-  color: var(--text-normal) !important;
-  background-color: var(--background-primary) !important;
-  box-shadow: none !important;
+  color: var(--text-normal);
+  background-color: var(--background-primary);
+  box-shadow: none;
 }
 
 body.open-folder-window-plain-tabs
@@ -131,8 +132,8 @@ body.open-folder-window-plain-tabs
   .workspace-tab-header-container
   .workspace-tab-header.is-active
   .workspace-tab-header-inner-icon {
-  color: var(--text-normal) !important;
-  background-color: transparent !important;
+  color: var(--text-normal);
+  background-color: transparent;
 }
 
 body.open-folder-window-plain-tabs
@@ -155,6 +156,6 @@ body.open-folder-window-plain-tabs
   .workspace-tabs.open-folder-window-file-tabs.mod-active
   .workspace-tab-header-container
   .workspace-tab-header.is-active::after {
-  background-color: transparent !important;
-  box-shadow: none !important;
+  background-color: transparent;
+  box-shadow: none;
 }
