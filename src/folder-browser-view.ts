@@ -7,7 +7,6 @@ import {
   type ViewStateResult,
   type WorkspaceLeaf,
 } from "obsidian";
-import { isDomInstance } from "./dom";
 import { createBrowserTreeSource } from "./adapters/browser-source";
 import { toVaultFile } from "./adapters/vault-tree";
 import { createOpenableCheck } from "./adapters/view-registry";
@@ -88,7 +87,7 @@ export class FolderBrowserView extends ItemView {
       const target = event.targetNode;
       if (
         target !== null &&
-        isDomInstance(target, HTMLElement) &&
+        target instanceof HTMLElement &&
         target.closest(".open-folder-window-browser-header") !== null
       ) {
         return;
@@ -157,7 +156,7 @@ export class FolderBrowserView extends ItemView {
 
   private syncHeader(): void {
     const header = this.containerEl.querySelector(".view-header-title");
-    if (header !== null && isDomInstance(header, HTMLElement)) {
+    if (header instanceof HTMLElement) {
       header.setText(this.getDisplayText());
     }
   }
@@ -197,7 +196,7 @@ export class FolderBrowserView extends ItemView {
     const button = this.contentEl.querySelector(
       ".open-folder-window-browser-header .nav-action-button",
     );
-    if (button !== null && isDomInstance(button, HTMLElement)) {
+    if (button instanceof HTMLElement) {
       button.focus();
     }
   }
@@ -302,7 +301,7 @@ export class FolderBrowserView extends ItemView {
     const activeBefore = this.contentEl.ownerDocument.activeElement;
     const headerHadFocus =
       activeBefore !== null &&
-      isDomInstance(activeBefore, HTMLElement) &&
+      activeBefore instanceof HTMLElement &&
       activeBefore.closest(".open-folder-window-browser-header") !== null;
     this.contentEl.empty();
     this.renderBrowserHeader(tree);
@@ -323,7 +322,7 @@ export class FolderBrowserView extends ItemView {
       const button = this.contentEl.querySelector(
         ".open-folder-window-browser-header .nav-action-button",
       );
-      if (button !== null && isDomInstance(button, HTMLElement)) {
+      if (button instanceof HTMLElement) {
         button.focus();
       }
       return;
@@ -338,7 +337,7 @@ export class FolderBrowserView extends ItemView {
       const focused = this.contentEl.querySelector(
         `[data-path="${cssEscape(this.focusedPath)}"]`,
       );
-      if (focused !== null && isDomInstance(focused, HTMLElement)) {
+      if (focused instanceof HTMLElement) {
         focused.tabIndex = 0;
         focused.focus();
       }

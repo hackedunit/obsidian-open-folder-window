@@ -43,7 +43,7 @@ After the plugin is accepted into the community directory, install it from Setti
 
 ## Compatibility
 
-- Desktop only. This plugin needs Obsidian 1.7.2 or later. Popout windows themselves need Obsidian 0.15.4 or later.
+- Desktop only. This plugin needs Obsidian 1.16.0 or later.
 - Mobile does not show the menu item.
 
 ## Known limits

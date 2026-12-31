@@ -1,5 +1,4 @@
 import { Modal, Setting, type App } from "obsidian";
-import { isDomInstance } from "./dom";
 
 export interface ConfirmOpenOptions {
   fileCount: number;
@@ -57,7 +56,7 @@ export class ConfirmOpenModal extends Modal {
     });
 
     const cancelButton = contentEl.querySelector("button");
-    if (cancelButton !== null && isDomInstance(cancelButton, HTMLButtonElement)) {
+    if (cancelButton instanceof HTMLButtonElement) {
       cancelButton.focus();
     }
 
@@ -75,7 +74,7 @@ export class ConfirmOpenModal extends Modal {
     const active = this.contentEl.ownerDocument.activeElement;
     if (
       active !== null &&
-      isDomInstance(active, HTMLButtonElement) &&
+      active instanceof HTMLButtonElement &&
       this.contentEl.contains(active)
     ) {
       active.click();
