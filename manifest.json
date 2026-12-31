@@ -1,8 +1,8 @@
 {
   "id": "open-folder-window",
   "name": "Open Folder Window",
-  "version": "0.2.1",
-  "minAppVersion": "1.7.2",
+  "version": "0.2.2",
+  "minAppVersion": "1.16.0",
   "description": "Open every file in a folder as tabs in one new window.",
   "author": "Tinu Cleatus",
   "isDesktopOnly": true

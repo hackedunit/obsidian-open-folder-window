@@ -5,7 +5,6 @@ import {
   setClassEnabled,
   shouldNeutralizeTabHighlight,
 } from "../logic/plain-tabs";
-import { isDomInstance } from "../dom";
 
 function filePathOf(leaf: WorkspaceLeaf): string | null {
   const view = leaf.view as { file?: { path?: string } | null };
@@ -53,7 +52,7 @@ export function sizeFolderBrowser(browserLeaf: WorkspaceLeaf): void {
   const tabs = browserLeaf.parent;
   const tabsEl = browserLeaf.view.containerEl.closest(".workspace-tabs");
   const splitEl = tabsEl?.parentElement ?? null;
-  if (tabsEl === null || !isDomInstance(tabsEl, HTMLElement) || splitEl === null) {
+  if (tabsEl === null || !(tabsEl instanceof HTMLElement) || splitEl === null) {
     return;
   }
 
@@ -80,7 +79,7 @@ function createTabInGroup(app: App, tabs: WorkspaceTabs, index: number): Workspa
 
 export function tabGroupElement(leaf: WorkspaceLeaf): HTMLElement | null {
   const tabsEl = leaf.view.containerEl.closest(".workspace-tabs");
-  return tabsEl !== null && isDomInstance(tabsEl, HTMLElement) ? tabsEl : null;
+  return tabsEl instanceof HTMLElement ? tabsEl : null;
 }
 
 export function isBrowserTabGroup(leaf: WorkspaceLeaf): boolean {
@@ -142,7 +141,7 @@ export function syncPlainTabHighlight(
 
     const groups = doc.querySelectorAll(".workspace-split.mod-root .workspace-tabs");
     for (const group of groups) {
-      if (!isDomInstance(group, HTMLElement)) {
+      if (!(group instanceof HTMLElement)) {
         continue;
       }
       const fileGroup = plain && !group.hasClass(BROWSER_TAB_GROUP_CLASS);

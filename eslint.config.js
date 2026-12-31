@@ -26,19 +26,9 @@ export default defineConfig([
   {
     files: ["**/*.ts"],
     rules: {
-      // instanceOf stays required until minAppVersion is 1.16.0.
-      "@typescript-eslint/no-deprecated": [
-        "warn",
-        {
-          allow: [
-            {
-              from: "package",
-              package: "obsidian",
-              name: "instanceOf",
-            },
-          ],
-        },
-      ],
+      // Obsidian 1.16.0 made instanceof cross-window safe and deprecated
+      // instanceOf. This rule still asks for instanceOf.
+      "obsidianmd/prefer-instanceof": "off",
     },
   },
   {
