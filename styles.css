@@ -1,0 +1,160 @@
+/* Native Obsidian components and CSS variables only. No custom theme. */
+
+/* Keep the header row as an empty drag strip. Core already sizes it to
+   --header-height and, on macOS hidden frame, pads the first popout tab
+   header for the traffic lights. */
+.workspace-tabs.open-folder-window-browser-tabs > .workspace-tab-header-container {
+  -webkit-app-region: drag;
+}
+
+.workspace-tabs.open-folder-window-browser-tabs
+  > .workspace-tab-header-container
+  .workspace-tab-header,
+.workspace-tabs.open-folder-window-browser-tabs
+  > .workspace-tab-header-container
+  .workspace-tab-header-new-tab,
+.workspace-tabs.open-folder-window-browser-tabs
+  > .workspace-tab-header-container
+  .workspace-tab-header-tab-list,
+.workspace-tabs.open-folder-window-browser-tabs
+  > .workspace-tab-header-container
+  .sidebar-toggle-button {
+  display: none;
+}
+
+.workspace-tabs.open-folder-window-browser-tabs .view-header {
+  display: none;
+}
+
+.open-folder-window-browser {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.open-folder-window-browser-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--size-4-2);
+  padding: var(--size-4-2) var(--size-4-3);
+  -webkit-app-region: no-drag;
+}
+
+.open-folder-window-browser-title {
+  overflow: hidden;
+  color: var(--nav-item-color);
+  font-size: var(--nav-item-size);
+  font-weight: var(--font-semibold);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.open-folder-window-browser .nav-action-button,
+.open-folder-window-browser .nav-file-title,
+.open-folder-window-browser .nav-folder-title {
+  -webkit-app-region: no-drag;
+}
+
+.open-folder-window-browser .nav-files-container {
+  flex: 1 1 auto;
+  height: auto;
+  overflow: auto;
+}
+
+.open-folder-window-browser .collapse-icon {
+  display: flex;
+}
+
+.open-folder-window-browser-empty {
+  color: var(--text-muted);
+  padding: var(--size-4-3);
+}
+
+/* Highlight off: keep the active file tab neutral in our popouts only.
+   Variables are reset on the file tab group so light and dark follow the theme.
+   The selectors stay more specific than common theme rules on the active tab. */
+body.open-folder-window-plain-tabs
+  .workspace-split.mod-root
+  .workspace-tabs.open-folder-window-file-tabs {
+  --tab-background-active: var(--background-primary) !important;
+  --tab-text-color-active: var(--text-normal) !important;
+  --tab-text-color-focused-active: var(--text-normal) !important;
+  --tab-text-color-focused-active-current: var(--text-normal) !important;
+  --tab-inner-background-active: transparent !important;
+  --tab-outline-color: transparent !important;
+  --tab-outline-width: 0px !important;
+}
+
+body.open-folder-window-plain-tabs
+  .workspace-split.mod-root
+  .workspace-tabs.open-folder-window-file-tabs
+  .workspace-tab-header-container
+  .workspace-tab-header.is-active,
+body.open-folder-window-plain-tabs
+  .workspace-split.mod-root
+  .workspace-tabs.open-folder-window-file-tabs.mod-active
+  .workspace-tab-header-container
+  .workspace-tab-header.is-active {
+  color: var(--text-normal) !important;
+  background-color: var(--background-primary) !important;
+  box-shadow: none !important;
+}
+
+body.open-folder-window-plain-tabs
+  .workspace-split.mod-root
+  .workspace-tabs.open-folder-window-file-tabs
+  .workspace-tab-header-container
+  .workspace-tab-header.is-active
+  .workspace-tab-header-inner,
+body.open-folder-window-plain-tabs
+  .workspace-split.mod-root
+  .workspace-tabs.open-folder-window-file-tabs
+  .workspace-tab-header-container
+  .workspace-tab-header.is-active
+  .workspace-tab-header-inner-title,
+body.open-folder-window-plain-tabs
+  .workspace-split.mod-root
+  .workspace-tabs.open-folder-window-file-tabs
+  .workspace-tab-header-container
+  .workspace-tab-header.is-active
+  .workspace-tab-header-inner-icon,
+body.open-folder-window-plain-tabs
+  .workspace-split.mod-root
+  .workspace-tabs.open-folder-window-file-tabs.mod-active
+  .workspace-tab-header-container
+  .workspace-tab-header.is-active
+  .workspace-tab-header-inner-title,
+body.open-folder-window-plain-tabs
+  .workspace-split.mod-root
+  .workspace-tabs.open-folder-window-file-tabs.mod-active
+  .workspace-tab-header-container
+  .workspace-tab-header.is-active
+  .workspace-tab-header-inner-icon {
+  color: var(--text-normal) !important;
+  background-color: transparent !important;
+}
+
+body.open-folder-window-plain-tabs
+  .workspace-split.mod-root
+  .workspace-tabs.open-folder-window-file-tabs
+  .workspace-tab-header-container
+  .workspace-tab-header.is-active::before,
+body.open-folder-window-plain-tabs
+  .workspace-split.mod-root
+  .workspace-tabs.open-folder-window-file-tabs
+  .workspace-tab-header-container
+  .workspace-tab-header.is-active::after,
+body.open-folder-window-plain-tabs
+  .workspace-split.mod-root
+  .workspace-tabs.open-folder-window-file-tabs.mod-active
+  .workspace-tab-header-container
+  .workspace-tab-header.is-active::before,
+body.open-folder-window-plain-tabs
+  .workspace-split.mod-root
+  .workspace-tabs.open-folder-window-file-tabs.mod-active
+  .workspace-tab-header-container
+  .workspace-tab-header.is-active::after {
+  background-color: transparent !important;
+  box-shadow: none !important;
+}
