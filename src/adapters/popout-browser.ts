@@ -1,16 +1,11 @@
-import {
-  WorkspaceTabs,
-  type App,
-  type TFile,
-  type WorkspaceLeaf,
-  type WorkspaceSplit,
-} from "obsidian";
+import { WorkspaceTabs, type App, type TFile, type WorkspaceLeaf } from "obsidian";
 import {
   FILE_TAB_GROUP_CLASS,
   PLAIN_TABS_BODY_CLASS,
   setClassEnabled,
   shouldNeutralizeTabHighlight,
 } from "../logic/plain-tabs";
+import { isDomInstance } from "../dom";
 
 function filePathOf(leaf: WorkspaceLeaf): string | null {
   const view = leaf.view as { file?: { path?: string } | null };
@@ -58,7 +53,7 @@ export function sizeFolderBrowser(browserLeaf: WorkspaceLeaf): void {
   const tabs = browserLeaf.parent;
   const tabsEl = browserLeaf.view.containerEl.closest(".workspace-tabs");
   const splitEl = tabsEl?.parentElement ?? null;
-  if (!(tabsEl instanceof HTMLElement) || splitEl === null) {
+  if (tabsEl === null || !isDomInstance(tabsEl, HTMLElement) || splitEl === null) {
     return;
   }
 
@@ -80,12 +75,12 @@ export function sizeFolderBrowser(browserLeaf: WorkspaceLeaf): void {
 }
 
 function createTabInGroup(app: App, tabs: WorkspaceTabs, index: number): WorkspaceLeaf {
-  return app.workspace.createLeafInParent(tabs as unknown as WorkspaceSplit, index);
+  return app.workspace.createLeafInParent(tabs, index);
 }
 
 export function tabGroupElement(leaf: WorkspaceLeaf): HTMLElement | null {
   const tabsEl = leaf.view.containerEl.closest(".workspace-tabs");
-  return tabsEl instanceof HTMLElement ? tabsEl : null;
+  return tabsEl !== null && isDomInstance(tabsEl, HTMLElement) ? tabsEl : null;
 }
 
 export function isBrowserTabGroup(leaf: WorkspaceLeaf): boolean {
@@ -119,7 +114,7 @@ export function unmarkBrowserTabGroup(leaf: WorkspaceLeaf): void {
 
 function workspaceDocuments(app: App): Document[] {
   const docs = new Set<Document>();
-  docs.add(document);
+  docs.add(activeDocument);
   app.workspace.iterateAllLeaves((leaf) => {
     docs.add(leaf.view.containerEl.ownerDocument);
   });
@@ -147,7 +142,7 @@ export function syncPlainTabHighlight(
 
     const groups = doc.querySelectorAll(".workspace-split.mod-root .workspace-tabs");
     for (const group of groups) {
-      if (!(group instanceof HTMLElement)) {
+      if (!isDomInstance(group, HTMLElement)) {
         continue;
       }
       const fileGroup = plain && !group.hasClass(BROWSER_TAB_GROUP_CLASS);

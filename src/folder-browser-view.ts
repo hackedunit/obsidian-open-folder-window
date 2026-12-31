@@ -7,6 +7,7 @@ import {
   type ViewStateResult,
   type WorkspaceLeaf,
 } from "obsidian";
+import { isDomInstance } from "./dom";
 import { createBrowserTreeSource } from "./adapters/browser-source";
 import { toVaultFile } from "./adapters/vault-tree";
 import { createOpenableCheck } from "./adapters/view-registry";
@@ -84,9 +85,11 @@ export class FolderBrowserView extends ItemView {
     this.contentEl.tabIndex = 0;
 
     this.registerDomEvent(this.contentEl, "keydown", (event) => {
+      const target = event.targetNode;
       if (
-        event.target instanceof HTMLElement &&
-        event.target.closest(".open-folder-window-browser-header") !== null
+        target !== null &&
+        isDomInstance(target, HTMLElement) &&
+        target.closest(".open-folder-window-browser-header") !== null
       ) {
         return;
       }
@@ -111,8 +114,8 @@ export class FolderBrowserView extends ItemView {
       }),
     );
     this.registerEvent(
-      this.app.workspace.on("active-leaf-change", () => {
-        this.syncActiveFile();
+      this.app.workspace.on("active-leaf-change", (leaf) => {
+        this.syncActiveFile(leaf);
       }),
     );
     this.registerEvent(
@@ -154,7 +157,7 @@ export class FolderBrowserView extends ItemView {
 
   private syncHeader(): void {
     const header = this.containerEl.querySelector(".view-header-title");
-    if (header instanceof HTMLElement) {
+    if (header !== null && isDomInstance(header, HTMLElement)) {
       header.setText(this.getDisplayText());
     }
   }
@@ -194,14 +197,29 @@ export class FolderBrowserView extends ItemView {
     const button = this.contentEl.querySelector(
       ".open-folder-window-browser-header .nav-action-button",
     );
-    if (button instanceof HTMLElement) {
+    if (button !== null && isDomInstance(button, HTMLElement)) {
       button.focus();
     }
   }
 
-  private syncActiveFile(): void {
-    const active = this.app.workspace.activeLeaf;
-    if (active === null || active.getContainer() !== this.leaf.getContainer()) {
+  private leafInThisWindow(
+    leaf: WorkspaceLeaf | null = this.app.workspace.getMostRecentLeaf(
+      this.leaf.getContainer(),
+    ),
+  ): WorkspaceLeaf | null {
+    if (leaf === null || leaf.getContainer() !== this.leaf.getContainer()) {
+      return null;
+    }
+    return leaf;
+  }
+
+  private syncActiveFile(
+    leaf: WorkspaceLeaf | null = this.app.workspace.getMostRecentLeaf(
+      this.leaf.getContainer(),
+    ),
+  ): void {
+    const active = this.leafInThisWindow(leaf);
+    if (active === null) {
       return;
     }
     if (active.view.getViewType() === FOLDER_BROWSER_VIEW_TYPE) {
@@ -260,7 +278,7 @@ export class FolderBrowserView extends ItemView {
       const file = fileFromView(leaf);
       if (file !== null && leaf.view.getViewType() !== FOLDER_BROWSER_VIEW_TYPE) {
         // Prefer the active file leaf when one is marked active in this window.
-        if (leaf === this.app.workspace.activeLeaf || path === null) {
+        if (leaf === this.leafInThisWindow() || path === null) {
           path = file.path;
         }
       }
@@ -283,7 +301,8 @@ export class FolderBrowserView extends ItemView {
     const tree = this.currentTree();
     const activeBefore = this.contentEl.ownerDocument.activeElement;
     const headerHadFocus =
-      activeBefore instanceof HTMLElement &&
+      activeBefore !== null &&
+      isDomInstance(activeBefore, HTMLElement) &&
       activeBefore.closest(".open-folder-window-browser-header") !== null;
     this.contentEl.empty();
     this.renderBrowserHeader(tree);
@@ -304,7 +323,7 @@ export class FolderBrowserView extends ItemView {
       const button = this.contentEl.querySelector(
         ".open-folder-window-browser-header .nav-action-button",
       );
-      if (button instanceof HTMLElement) {
+      if (button !== null && isDomInstance(button, HTMLElement)) {
         button.focus();
       }
       return;
@@ -313,12 +332,13 @@ export class FolderBrowserView extends ItemView {
     const active = this.contentEl.ownerDocument.activeElement;
     const focusInside =
       active === this.contentEl || (active !== null && this.contentEl.contains(active));
-    const browserIsActive = this.app.workspace.activeLeaf === this.leaf;
+    const browserIsActive =
+      this.app.workspace.getActiveViewOfType(FolderBrowserView) === this;
     if (this.focusedPath !== null && (focusInside || browserIsActive)) {
       const focused = this.contentEl.querySelector(
         `[data-path="${cssEscape(this.focusedPath)}"]`,
       );
-      if (focused instanceof HTMLElement) {
+      if (focused !== null && isDomInstance(focused, HTMLElement)) {
         focused.tabIndex = 0;
         focused.focus();
       }

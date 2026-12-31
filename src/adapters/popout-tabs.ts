@@ -1,10 +1,4 @@
-import {
-  WorkspaceTabs,
-  type App,
-  type TFile,
-  type WorkspaceLeaf,
-  type WorkspaceSplit,
-} from "obsidian";
+import { WorkspaceTabs, type App, type TFile, type WorkspaceLeaf } from "obsidian";
 
 export interface PopoutOpenResult {
   opened: number;
@@ -20,8 +14,8 @@ function tabGroupOf(leaf: WorkspaceLeaf): WorkspaceTabs {
 }
 
 function createTabInGroup(app: App, tabs: WorkspaceTabs, index: number): WorkspaceLeaf {
-  // The public types name WorkspaceSplit, but a desktop leaf parent is a tab group.
-  return app.workspace.createLeafInParent(tabs as unknown as WorkspaceSplit, index);
+  // Desktop leaf parents are tab groups. The public signature accepts that parent.
+  return app.workspace.createLeafInParent(tabs, index);
 }
 
 /**
